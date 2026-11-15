@@ -2,7 +2,7 @@ import { ProductCard, ProductCardSkeleton } from "@/components/ProductCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Store } from "lucide-react";
+import { Minus, Plus, Store, Trash2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import {
   Sheet,
@@ -82,12 +82,41 @@ function App() {
                   {cart.map((c) => (
                     <div
                       key={c.id}
-                      className="flex items-center justify-between gap-2"
+                      className="flex items-center justify-between gap-3 py-2"
                     >
-                      <p>{c.title}</p>
-                      <Badge variant="secondary" onClick={handleRemove}>
-                        x{c.quantity}
-                      </Badge>
+                      <p className="min-w-0 flex-1 truncate text-sm">
+                        {c.title}
+                      </p>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          variant="outline"
+                          size="icon-sm"
+                          aria-label={`Decrease quantity of ${c.title}`}
+                        >
+                          <Minus />
+                        </Button>
+                        <span
+                          className="w-6 text-center text-sm tabular-nums"
+                          aria-label={`Quantity of ${c.title}`}
+                        >
+                          {c.quantity}
+                        </span>
+                        <Button
+                          variant="outline"
+                          size="icon-sm"
+                          aria-label={`Increase quantity of ${c.title}`}
+                        >
+                          <Plus />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`Remove ${c.title} from cart`}
+                          onClick={() => handleRemove(c)}
+                        >
+                          <Trash2 />
+                        </Button>
+                      </div>
                     </div>
                   ))}
                 </>
