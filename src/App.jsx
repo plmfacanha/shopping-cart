@@ -112,7 +112,7 @@ function App() {
                           variant="ghost"
                           size="icon-sm"
                           aria-label={`Remove ${c.title} from cart`}
-                          // onClick={() => handleRemove()} //TODO: implement function that removes an item from the current state
+                          onClick={() => handleRemove(c)} //TODO: implement function that removes an item
                         >
                           <Trash2 />
                         </Button>
