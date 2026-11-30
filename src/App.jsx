@@ -75,7 +75,7 @@ function App() {
       <header className="flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3">
           <Store />
-          <h1 className="text-3xl font-bold">FucaSurf Shop</h1>
+          <h1 className="text-3xl font-bold">FucaSurf</h1>
         </Link>
 
         <Sheet>
