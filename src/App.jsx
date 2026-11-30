@@ -48,10 +48,23 @@ function App() {
   };
 
   const handleRemove = (product) => {
-    // TODO: remove the product passed in as parameter from the cart
     setCart((prev) => prev.filter((p) => p.id !== product.id));
   };
 
+  const handleDecrease = (product) => {
+    setCart((prev) =>
+      prev.map((p) =>
+        p.id === product.id ? { ...p, quantity: product.quantity - 1 } : p,
+      ),
+    );
+  };
+  const handleIncrease = (product) => {
+    setCart((prev) =>
+      prev.map((p) =>
+        p.id === product.id ? { ...p, quantity: p.quantity + 1 } : p,
+      ),
+    );
+  };
   return (
     <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-6 p-6">
       <header className="flex items-center justify-between">
@@ -99,6 +112,7 @@ function App() {
                         <span
                           className="w-6 text-center text-sm tabular-nums"
                           aria-label={`Quantity of ${c.title}`}
+                          onClick={() => handleDecrease(c)}
                         >
                           {c.quantity}
                         </span>
@@ -106,6 +120,7 @@ function App() {
                           variant="outline"
                           size="icon-sm"
                           aria-label={`Increase quantity of ${c.title}`}
+                          onClick={() => handleIncrease(c)}
                         >
                           <Plus />
                         </Button>
