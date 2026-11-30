@@ -52,20 +52,16 @@ function App() {
   };
 
   const handleDecrease = (product) => {
-    // find the product in the cart
-    const curr = cart.find((p) => p.id === product.id);
-
-    // if quantity is 1 -> remove the item from the cart
-    if (curr.quantity === 1) {
-      handleRemove(product);
-    } else {
-      setCart((prev) =>
-        prev.map((p) =>
+    // lower the quantity by one, then drop any item that reached zero
+    setCart((prev) =>
+      prev
+        .map((p) =>
           p.id === product.id ? { ...p, quantity: p.quantity - 1 } : p,
-        ),
-      );
-    }
+        )
+        .filter((p) => p.quantity > 0),
+    );
   };
+
   const handleIncrease = (product) => {
     setCart((prev) =>
       prev.map((p) =>
@@ -73,6 +69,7 @@ function App() {
       ),
     );
   };
+
   return (
     <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-6 p-6">
       <header className="flex items-center justify-between">
