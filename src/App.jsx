@@ -48,7 +48,9 @@ function App() {
   };
 
   const handleRemove = (product) => {
-    console.log(`This ${product.title} was removed!`);
+    // TODO: remove the product passed in as parameter from the cart
+    // ? 1. log the current cart when the user click on it
+    console.log(cart);
   };
 
   return (
@@ -112,7 +114,7 @@ function App() {
                           variant="ghost"
                           size="icon-sm"
                           aria-label={`Remove ${c.title} from cart`}
-                          onClick={() => handleRemove(c)} //TODO: implement function that removes an item
+                          onClick={() => handleRemove(c)}
                         >
                           <Trash2 />
                         </Button>
