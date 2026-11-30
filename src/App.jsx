@@ -1,9 +1,9 @@
-import { ProductCard, ProductCardSkeleton } from "@/components/ProductCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Minus, Plus, Store, Trash2 } from "lucide-react";
 import { useState, useEffect } from "react";
+import { Link, Outlet } from "react-router";
 import {
   Sheet,
   SheetContent,
@@ -73,10 +73,10 @@ function App() {
   return (
     <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-6 p-6">
       <header className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <Store />
           <h1 className="text-3xl font-bold">FucaSurf Shop</h1>
-        </div>
+        </Link>
 
         <Sheet>
           <SheetTrigger render={<Button variant="outline" />}>
@@ -164,24 +164,7 @@ function App() {
         </Sheet>
       </header>
 
-      <main className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-        {error ? (
-          <p>Page couldn't load: {error.message}</p>
-        ) : (
-          products.map((p) => (
-            <ProductCard
-              key={p.id}
-              title={p.title}
-              price={p.price}
-              category={p.category}
-              description={p.description}
-              image={p.image}
-              onAdd={() => handleAdd(p)}
-            />
-          ))
-        )}
-        <ProductCardSkeleton />
-      </main>
+      <Outlet context={{ products, error, handleAdd }} />
     </div>
   );
 }

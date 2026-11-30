@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { MemoryRouter } from "react-router";
 import ProductCard from "./components/ProductCard";
 import App from "./App";
 
@@ -23,7 +24,11 @@ describe("ProductCard", () => {
   it("checks if badge displays the Sheet when an user clicks in the badge", async () => {
     // arrange
     // 1. render App.jsx
-    render(<App />);
+    render(
+      <MemoryRouter>
+        <App />
+      </MemoryRouter>,
+    );
     // 2. create a user event
     const user = userEvent.setup();
     // 3. find the badge ("cart" icon) the user clicks on
