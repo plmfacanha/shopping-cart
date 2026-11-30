@@ -49,8 +49,7 @@ function App() {
 
   const handleRemove = (product) => {
     // TODO: remove the product passed in as parameter from the cart
-    // ? 1. log the current cart when the user click on it
-    console.log(cart);
+    setCart((prev) => prev.filter((p) => p.id !== product.id));
   };
 
   return (
