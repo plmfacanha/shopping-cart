@@ -52,11 +52,19 @@ function App() {
   };
 
   const handleDecrease = (product) => {
-    setCart((prev) =>
-      prev.map((p) =>
-        p.id === product.id ? { ...p, quantity: product.quantity - 1 } : p,
-      ),
-    );
+    // find the product in the cart
+    const curr = cart.find((p) => p.id === product.id);
+
+    // if quantity is 1 -> remove the item from the cart
+    if (curr.quantity === 1) {
+      handleRemove(product);
+    } else {
+      setCart((prev) =>
+        prev.map((p) =>
+          p.id === product.id ? { ...p, quantity: p.quantity - 1 } : p,
+        ),
+      );
+    }
   };
   const handleIncrease = (product) => {
     setCart((prev) =>
@@ -106,13 +114,13 @@ function App() {
                           variant="outline"
                           size="icon-sm"
                           aria-label={`Decrease quantity of ${c.title}`}
+                          onClick={() => handleDecrease(c)}
                         >
                           <Minus />
                         </Button>
                         <span
                           className="w-6 text-center text-sm tabular-nums"
                           aria-label={`Quantity of ${c.title}`}
-                          onClick={() => handleDecrease(c)}
                         >
                           {c.quantity}
                         </span>
